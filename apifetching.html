@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>apiFetching</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="bg-dark">
+    
+    <h1 class="text-center text-primary m-5">To do list</h1>
+<div class=" container col-5">
+    <table class="table table-dark">
+      <thead>
+        <tr>
+          <th scope="col">userId</th>
+          <th scope="col">Id</th>
+          <th scope="col">Title</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody id="display">
+      
+      </tbody>
+    </table>
+</div>
+
+
+<script>
+    // we need to create XMLHttpRequest
+
+    const reqObj = new XMLHttpRequest()
+    // then we need to create a open to get the api datata
+
+      reqObj.open('GEt' ,'https://jsonplaceholder.typicode.com/todos')
+    //   then wee need to sent this data
+
+      reqObj.send()
+
+    //   to  check if we get the data from api 
+
+      reqObj.onreadystatechange =()=>{
+        if(reqObj.readyState==4 && reqObj.status==200){
+
+            const arrayData = JSON.parse(reqObj.responseText)
+            // console.log(arrayData);
+                 displayData(arrayData)
+            
+        }
+      }
+
+
+    //   to display the api data 
+
+
+       function displayData(data){
+          
+        data.map((item)=>{
+
+            display.innerHTML +=`
+            <tr>
+          <th scope="row">${item.userId}</th>
+          <td>${item.id}</td>
+          <td>${item.title}</td>
+          <td>${item.completed}</td>
+        </tr>`
+        })
+   
+       }
+
+
+    
+</script>
+</body>
+</html>

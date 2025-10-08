@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Book</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+      body{
+        background-image: url("https://www.readingrockets.org/sites/default/files/styles/share_image/public/2023-02/bookfinder-birds.png?itok=4c-SIu2s");
+        background-repeat: no-repeat;
+        background-position: cover;
+        
+      }
+    </style>
+</head>
+<body>
+
+  <!-- navbar -->
+   
+
+<nav class="border-gray-200 bg-gray-50  ">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-center mx-auto p-5">
+    <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <i class="fa-solid fa-magnifying-glass fa-bounce fa-2xl"></i>
+        <span class="self-center text-2xl font-semibold whitespace-nowrap "><b>Book Finder</b></span>
+    </a>
+  </div>
+</nav>
+
+   <!--  -->
+     <!-- <h1>Search</h1> -->
+           
+<div class="container">
+       <div class="d-flex justify-content-center align-items-center m-5 ">
+         <input type="text" id="bName" placeholder="Enter book name" class="form-control w-50" >
+         <button class="btn btn-primary" onclick="findBook()">Search</button>
+       </div>
+  
+</div>
+<!-- input filed -->
+     
+
+
+
+     <div class="container d-flex justify-content-center align-items-center">
+        <p class="text-2xl text-primary" style="font-size: 30px;" id="dt"></p>
+     </div>
+
+
+     <script>
+       const catalog = [
+    { title: "The Great Gatsby", author: "F. Scott Fitzgerald", availability: true },
+    { title: "To Kill a Mockingbird", author: "Harper Lee", availability: false },
+    { title: "1984", author: "George Orwell", availability: true },
+  ];
+
+function findBook() {
+    let bookname = document.getElementById("bName").value;
+    // console.log(bookname);
+    // console.log(catalog[0].title);
+    let found = false
+    
+    
+    try{
+  catalog.forEach(td=>{
+    // console.log(td.title);
+     if(bookname ==td.title){
+       let bookinfo={
+             title:`${td.title}`,
+             author:`${td.author}`,
+             availability:`${td.availability}`
+           }
+
+           dt.innerHTML=`title : ${td.title} <br> Author : ${td.author} <br>Availability : ${td.availability}`
+           console.log(bookinfo);  
+           found=true;
+        }
+
+      // console.log(w);   
+    
+  });
+      console.log(w);   
+
+       
+    }
+    catch(error){
+
+        console.log(error);
+        
+            if(!found){
+                console.log(error);
+           dt.innerHTML=`Book not found in catalog.`
+
+            }
+        
+        
+    }
+}
+     </script>
+
+</body>
+</html>
